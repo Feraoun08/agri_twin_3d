@@ -1,0 +1,29 @@
+# Initial illustrative physical parameters.
+# These values are configurable and must be calibrated later.
+
+default_zone_physics:
+  thermal:
+    thermal_capacity_j_per_k: 20000000.0
+    heat_transfer_coefficient_w_per_k: 1500.0
+    solar_gain_efficiency: 0.65
+    solar_area_m2: 100.0
+    heater_power_w: 15000.0
+    air_density_kg_per_m3: 1.2
+    air_specific_heat_j_per_kg_k: 1005.0
+
+  ventilation:
+    minimum_air_changes_per_hour: 0.2
+    window_air_changes_per_hour: 8.0
+    fan_air_changes_per_hour: 12.0
+    wind_air_changes_per_hour_per_m_s: 0.15
+
+  humidity:
+    crop_transpiration_kg_per_second: 0.00015
+    other_moisture_source_kg_per_second: 0.0
+    condensation_rate_per_second: 0.0002
+
+  shading:
+    shade_effectiveness: 0.85
+
+# Optional per-zone overrides can be added later.
+zone_overrides: {}

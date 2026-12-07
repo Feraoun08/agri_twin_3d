@@ -1,0 +1,254 @@
+
+farms:
+  - farm_id: "FARM_01"
+    name: "AgriTwin Demo Farm"
+
+    greenhouses:
+      - greenhouse_id: "GH_01"
+        name: "Tomato Greenhouse"
+        weather_station_id: "WEATHER_001"
+
+        zones:
+          - zone_id: "GH01_ZONE_01"
+            name: "Tomato Zone 1"
+            crop_id: "TOMATO"
+            volume_m3: 500
+            floor_area_m2: 100
+            initial_conditions:
+              indoor_temperature_c: 22.0
+              absolute_humidity_g_m3: 10.0
+
+            sensors:
+              - sensor_id: "SENSOR_T01"
+                sensor_type: "air_temperature"
+                unit: "°C"
+
+              - sensor_id: "SENSOR_RH01"
+                sensor_type: "relative_humidity"
+                unit: "%"
+
+            actuators:
+              - actuator_id: "WINDOW_T01"
+                actuator_type: "window"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "FAN_T01"
+                actuator_type: "ventilation_fan"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "HEATER_T01"
+                actuator_type: "heater"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "SHADE_T01"
+                actuator_type: "shade_screen"
+                commanded_value: 0
+                actual_value: 0
+
+          - zone_id: "GH01_ZONE_02"
+            name: "Tomato Zone 2"
+            crop_id: "TOMATO"
+            volume_m3: 500
+            floor_area_m2: 100
+            initial_conditions:
+              indoor_temperature_c: 23.0
+              absolute_humidity_g_m3: 10.5
+
+            sensors:
+              - sensor_id: "SENSOR_T02"
+                sensor_type: "air_temperature"
+                unit: "°C"
+
+              - sensor_id: "SENSOR_RH02"
+                sensor_type: "relative_humidity"
+                unit: "%"
+
+            actuators:
+              - actuator_id: "WINDOW_T02"
+                actuator_type: "window"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "FAN_T02"
+                actuator_type: "ventilation_fan"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "HEATER_T02"
+                actuator_type: "heater"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "SHADE_T02"
+                actuator_type: "shade_screen"
+                commanded_value: 0
+                actual_value: 0
+
+      - greenhouse_id: "GH_02"
+        name: "Cucumber Greenhouse"
+        weather_station_id: "WEATHER_001"
+
+        zones:
+          - zone_id: "GH02_ZONE_01"
+            name: "Cucumber Zone 1"
+            crop_id: "CUCUMBER"
+            volume_m3: 500
+            floor_area_m2: 100
+            initial_conditions:
+              indoor_temperature_c: 24.0
+              absolute_humidity_g_m3: 12.0
+
+            sensors:
+              - sensor_id: "SENSOR_T03"
+                sensor_type: "air_temperature"
+                unit: "°C"
+
+              - sensor_id: "SENSOR_RH03"
+                sensor_type: "relative_humidity"
+                unit: "%"
+
+            actuators:
+              - actuator_id: "WINDOW_C01"
+                actuator_type: "window"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "FAN_C01"
+                actuator_type: "ventilation_fan"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "HEATER_C01"
+                actuator_type: "heater"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "SHADE_C01"
+                actuator_type: "shade_screen"
+                commanded_value: 0
+                actual_value: 0
+
+          - zone_id: "GH02_ZONE_02"
+            name: "Cucumber Zone 2"
+            crop_id: "CUCUMBER"
+            volume_m3: 500
+            floor_area_m2: 100
+            initial_conditions:
+              indoor_temperature_c: 24.5
+              absolute_humidity_g_m3: 12.5
+
+            sensors:
+              - sensor_id: "SENSOR_T04"
+                sensor_type: "air_temperature"
+                unit: "°C"
+
+              - sensor_id: "SENSOR_RH04"
+                sensor_type: "relative_humidity"
+                unit: "%"
+
+            actuators:
+              - actuator_id: "WINDOW_C02"
+                actuator_type: "window"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "FAN_C02"
+                actuator_type: "ventilation_fan"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "HEATER_C02"
+                actuator_type: "heater"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "SHADE_C02"
+                actuator_type: "shade_screen"
+                commanded_value: 0
+                actual_value: 0
+
+      - greenhouse_id: "GH_03"
+        name: "Pepper Greenhouse"
+        weather_station_id: "WEATHER_001"
+
+        zones:
+          - zone_id: "GH03_ZONE_01"
+            name: "Pepper Zone 1"
+            crop_id: "PEPPER"
+            volume_m3: 500
+            floor_area_m2: 100
+            initial_conditions:
+              indoor_temperature_c: 23.0
+              absolute_humidity_g_m3: 10.0
+
+            sensors:
+              - sensor_id: "SENSOR_T05"
+                sensor_type: "air_temperature"
+                unit: "°C"
+
+              - sensor_id: "SENSOR_RH05"
+                sensor_type: "relative_humidity"
+                unit: "%"
+
+            actuators:
+              - actuator_id: "WINDOW_P01"
+                actuator_type: "window"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "FAN_P01"
+                actuator_type: "ventilation_fan"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "HEATER_P01"
+                actuator_type: "heater"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "SHADE_P01"
+                actuator_type: "shade_screen"
+                commanded_value: 0
+                actual_value: 0
+
+          - zone_id: "GH03_ZONE_02"
+            name: "Pepper Zone 2"
+            crop_id: "PEPPER"
+            volume_m3: 500
+            floor_area_m2: 100
+            initial_conditions:
+              indoor_temperature_c: 22.5
+              absolute_humidity_g_m3: 10.5
+
+            sensors:
+              - sensor_id: "SENSOR_T06"
+                sensor_type: "air_temperature"
+                unit: "°C"
+
+              - sensor_id: "SENSOR_RH06"
+                sensor_type: "relative_humidity"
+                unit: "%"
+
+            actuators:
+              - actuator_id: "WINDOW_P02"
+                actuator_type: "window"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "FAN_P02"
+                actuator_type: "ventilation_fan"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "HEATER_P02"
+                actuator_type: "heater"
+                commanded_value: 0
+                actual_value: 0
+
+              - actuator_id: "SHADE_P02"
+                actuator_type: "shade_screen"
+                commanded_value: 0
+                actual_value: 0

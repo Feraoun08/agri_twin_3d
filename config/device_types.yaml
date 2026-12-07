@@ -1,0 +1,38 @@
+
+sensor_types:
+  - air_temperature
+  - relative_humidity
+  - co2
+  - light_intensity
+  - soil_moisture
+
+actuator_types:
+  window:
+    unit: "%"
+    min_value: 0
+    max_value: 100
+    max_rate_per_second: 2.0
+
+  ventilation_fan:
+    unit: "%"
+    min_value: 0
+    max_value: 100
+    max_rate_per_second: 5.0
+
+  heater:
+    unit: "%"
+    min_value: 0
+    max_value: 100
+    max_rate_per_second: 2.0
+
+  irrigation:
+    unit: "%"
+    min_value: 0
+    max_value: 100
+    max_rate_per_second: 10.0
+
+  shade_screen:
+    unit: "%"
+    min_value: 0
+    max_value: 100
+    max_rate_per_second: 2.0

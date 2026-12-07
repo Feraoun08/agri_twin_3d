@@ -1,0 +1,16 @@
+
+simulation:
+  simulation_id: "SIM_AGRITWIN_001"
+  name: "AgriTwin Initial Simulation"
+
+  # Simulation time is independent from real computer time.
+  start_time: "2026-01-01T06:00:00+00:00"
+
+  # Simulated seconds advanced by each engine step.
+  timestep_seconds: 60
+
+  # Wall-clock execution speed.
+  speed_multiplier: 1.0
+
+  # Makes random operations reproducible.
+  random_seed: 42

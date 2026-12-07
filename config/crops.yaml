@@ -1,0 +1,52 @@
+
+crops:
+  - crop_id: "TOMATO"
+    name: "Tomato"
+    growth_stage: "GENERAL"
+    parameters:
+      transpiration_factor: 1.0
+    risk_thresholds:
+      temperature:
+        warning_min: 15.0
+        warning_max: 30.0
+        critical_min: 10.0
+        critical_max: 35.0
+      relative_humidity:
+        warning_min: 50.0
+        warning_max: 80.0
+        critical_min: 35.0
+        critical_max: 90.0
+
+  - crop_id: "CUCUMBER"
+    name: "Cucumber"
+    growth_stage: "GENERAL"
+    parameters:
+      transpiration_factor: 1.1
+    risk_thresholds:
+      temperature:
+        warning_min: 18.0
+        warning_max: 30.0
+        critical_min: 12.0
+        critical_max: 35.0
+      relative_humidity:
+        warning_min: 60.0
+        warning_max: 85.0
+        critical_min: 40.0
+        critical_max: 95.0
+
+  - crop_id: "PEPPER"
+    name: "Pepper"
+    growth_stage: "GENERAL"
+    parameters:
+      transpiration_factor: 0.9
+    risk_thresholds:
+      temperature:
+        warning_min: 18.0
+        warning_max: 30.0
+        critical_min: 12.0
+        critical_max: 35.0
+      relative_humidity:
+        warning_min: 50.0
+        warning_max: 75.0
+        critical_min: 35.0
+        critical_max: 90.0
