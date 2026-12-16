@@ -11,6 +11,7 @@ from .mqtt_client import MQTTClient
 from .topics import TopicBuilder
 
 
+
 logger = logging.getLogger(__name__)
 
 
@@ -31,11 +32,12 @@ class QueuedMessage:
 
 class TelemetryPublisher:
     """
-    Publishes AgriTwin telemetry records through MQTT.
+      Publishes AgriTwin outgoing messages through MQTT.
 
     Responsibilities:
     - Route telemetry records to their corresponding MQTT topics.
-    - Serialize records into JSON.
+    - Serialize telemetry records into JSON.
+    - Accept generic JSON messages such as command acknowledgements.
     - Buffer outgoing messages in a bounded queue.
     - Publish asynchronously using a background worker.
     - Track publishing statistics.
@@ -251,6 +253,72 @@ class TelemetryPublisher:
             )
 
         return None
+        # =============================================================
+    # Enqueue generic JSON messages
+    # =============================================================
+
+    def publish_json(
+        self,
+        topic: str,
+        payload: dict[str, Any],
+    ) -> bool:
+        """
+        Enqueue a JSON message for asynchronous MQTT publishing.
+
+        Used for messages such as command acknowledgements.
+
+        This method never waits for MQTT delivery.
+
+        Returns:
+            True if the message was successfully queued.
+            False if the queue is full or the message is invalid.
+        """
+
+        try:
+            if not isinstance(topic, str) or not topic.strip():
+                raise ValueError("MQTT topic must be a non-empty string.")
+
+            if not isinstance(payload, dict):
+                raise ValueError("JSON payload must be a dictionary.")
+
+            serialized_payload = json.dumps(
+                payload,
+                ensure_ascii=False,
+                separators=(",", ":"),
+                allow_nan=False,
+            )
+
+            message = QueuedMessage(
+                topic=topic,
+                payload=serialized_payload,
+            )
+
+            self._queue.put_nowait(message)
+            self._increment("enqueued")
+
+            return True
+
+        except queue.Full:
+
+            self._increment("dropped")
+
+            logger.warning(
+                "MQTT queue is full. Dropping outgoing message: %s",
+                topic,
+            )
+
+            return False
+
+        except (TypeError, ValueError):
+
+            self._increment("failed")
+
+            logger.exception(
+                "Invalid outgoing JSON message: %s",
+                topic,
+            )
+
+            return False
 
     # =============================================================
     # Enqueue telemetry
