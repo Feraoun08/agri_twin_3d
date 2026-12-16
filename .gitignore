@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs
+*.log
+
+# Mosquitto runtime data
+mosquitto/data/*
+mosquitto/log/*
+
+# Keep Mosquitto configuration tracked
+!mosquitto/config/
+!mosquitto/config/mosquitto.conf
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
