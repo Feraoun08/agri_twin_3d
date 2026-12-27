@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 
 from backend.agritwin.application import (
@@ -156,6 +156,10 @@ def create_app(
     @api.post("/api/actuators/{actuator_id}/commands", status_code=status.HTTP_202_ACCEPTED, tags=["devices"])
     def actuator_command(actuator_id: str, payload: ActuatorCommandRequest, request: Request):
         return get_service(request).submit_actuator_command(actuator_id, payload.target_value)
+
+    @api.get("/api/commands/status", tags=["operations"])
+    def command_queue_status(request: Request):
+        return get_service(request).command_queue_status()
 
     @api.get("/api/commands/{command_id}", tags=["devices"])
     def command_status(command_id: str, request: Request):

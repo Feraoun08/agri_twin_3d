@@ -1,6 +1,6 @@
 mqtt:
 
-  enabled: true
+  enabled: True
 
   broker:
     host: "localhost"
